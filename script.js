@@ -1,4 +1,4 @@
-// script.js - Full website JS (local images)
+// script.js - Full website JS
 
 // Product Data - with local image paths
 const products = [
@@ -7,7 +7,7 @@ const products = [
     name: "Organic Turmeric Powder",
     price: 12.99,
     desc: "Premium ground turmeric with vibrant color and rich aroma",
-    image: "./images/pic1.jpg",
+    image: "images/pic1.jpg",
     featured: true,
   },
   {
@@ -15,7 +15,7 @@ const products = [
     name: "Cinnamon Sticks",
     price: 9.99,
     desc: "Authentic Ceylon cinnamon with sweet and woody flavor",
-    image: "./images/pic2.jpg",
+    image: "images/pic2.jpg",
     featured: true,
   },
   {
@@ -23,7 +23,7 @@ const products = [
     name: "Black Pepper",
     price: 8.99,
     desc: "Freshly ground pepper with bold and pungent taste",
-    image: "./images/pic3.jpg",
+    image: "images/pic3.jpg",
     featured: true,
   },
   {
@@ -31,7 +31,7 @@ const products = [
     name: "Cumin Seeds",
     price: 7.99,
     desc: "Aromatic cumin seeds with earthy and warm flavor",
-    image: "./images/pic4.jpg",
+    image: "images/pic4.jpg",
     featured: true,
   },
   {
@@ -39,7 +39,7 @@ const products = [
     name: "Cardamom Pods",
     price: 15.99,
     desc: "Green cardamom pods with intense floral aroma",
-    image: "./images/pic5.jpg",
+    image: "images/pic5.jpg",
     featured: false,
   },
   {
@@ -47,7 +47,7 @@ const products = [
     name: "Chili Powder",
     price: 6.99,
     desc: "Spicy red chili powder with medium heat level",
-    image: "./images/pic6.jpg",
+    image: "images/pic6.jpg",
     featured: false,
   },
   {
@@ -55,7 +55,7 @@ const products = [
     name: "Ginger Powder",
     price: 10.99,
     desc: "Dried ginger powder with sharp and zesty flavor",
-    image: "./images/pic7.jpg",
+    image: "images/pic7.jpg",
     featured: false,
   },
   {
@@ -63,19 +63,19 @@ const products = [
     name: "Coriander Seeds",
     price: 5.99,
     desc: "Whole coriander seeds with citrusy and sweet notes",
-    image: "./images/pic8.jpg",
+    image: "images/pic8.jpg",
     featured: false,
   },
 ];
 
-// Hot Sale Product (local image)
+// Hot Sale Product
 const hotSaleProduct = {
   id: 99,
   name: "Organic Spice Collection Box",
   price: 62.99,
   originalPrice: 89.99,
   desc: "Premium collection of 8 essential organic spices",
-  image: "./images/hot1.jpg",
+  image: "images/hot1.jpg",
   rating: 4.5,
 };
 
@@ -144,9 +144,7 @@ const pageTemplates = {
                 <div class="hot-sale-content">
                     <div class="hot-sale-product">
                         <div class="hot-sale-image">
-                            <img src="${
-                              hotSaleProduct.image
-                            }" alt="Organic Spice Collection Box" loading="lazy">
+                            <img src="${hotSaleProduct.image}" alt="Organic Spice Collection Box" loading="lazy">
                         </div>
                         <div class="discount-badge">30% OFF</div>
                         <div class="hot-sale-details">
@@ -157,12 +155,8 @@ const pageTemplates = {
                                 <div class="rating-text">4.5/5.0</div>
                             </div>
                             <div class="hot-sale-price">
-                                <span class="original-price">$${hotSaleProduct.originalPrice.toFixed(
-                                  2
-                                )}</span>
-                                <span class="sale-price">$${hotSaleProduct.price.toFixed(
-                                  2
-                                )}</span>
+                                <span class="original-price">$${hotSaleProduct.originalPrice.toFixed(2)}</span>
+                                <span class="sale-price">$${hotSaleProduct.price.toFixed(2)}</span>
                             </div>
                             <button class="btn btn-hot" onclick="addHotSaleToCart(event)">
                                 <i class="fas fa-bolt"></i> Add to Cart 🛒
@@ -282,16 +276,12 @@ function renderTopProducts() {
       (product) => `
                 <div class="product-card">
                     <div class="product-image">
-                        <img src="${product.image}" alt="${
-        product.name
-      }" loading="lazy">
+                        <img src="${product.image}" alt="${product.name}" loading="lazy">
                     </div>
                     <h3 class="product-name">${product.name}</h3>
                     <p class="product-desc">${product.desc}</p>
                     <p class="product-price">$${product.price.toFixed(2)}</p>
-                    <button class="btn btn-primary" onclick="addToCart(${
-                      product.id
-                    })">Add to Cart 🛒</button>
+                    <button class="btn btn-primary" onclick="addToCart(${product.id})">Add to Cart 🛒</button>
                 </div>
             `
     )
@@ -308,16 +298,12 @@ function renderAllProducts() {
       (product) => `
                 <div class="product-card">
                     <div class="product-image">
-                        <img src="${product.image}" alt="${
-        product.name
-      }" loading="lazy">
+                        <img src="${product.image}" alt="${product.name}" loading="lazy">
                     </div>
                     <h3 class="product-name">${product.name}</h3>
                     <p class="product-desc">${product.desc}</p>
                     <p class="product-price">$${product.price.toFixed(2)}</p>
-                    <button class="btn btn-primary" onclick="addToCart(${
-                      product.id
-                    })">Add to Cart 🛒</button>
+                    <button class="btn btn-primary" onclick="addToCart(${product.id})">Add to Cart 🛒</button>
                 </div>
             `
     )
@@ -414,9 +400,7 @@ function renderCart() {
                 </div>
                 <div class="cart-item-details">
                     <h3 class="cart-item-name">${item.name}</h3>
-                    <p class="cart-item-price">$${(item.price || 0).toFixed(
-                      2
-                    )}</p>
+                    <p class="cart-item-price">$${(item.price || 0).toFixed(2)}</p>
                 </div>
                 <button class="remove-btn" onclick="removeFromCart(${index})"><i class="fas fa-trash"></i> Remove</button>
             </div>
@@ -646,3 +630,15 @@ function setupFloatingCart() {
     navigateToPage("cart");
   });
 }
+
+// Debug function to check if products are loading
+function debugProducts() {
+  console.log("Total products:", products.length);
+  console.log("Featured products:", products.filter(p => p.featured).length);
+  console.log("Product names:", products.map(p => p.name));
+}
+
+// Call debug on load
+document.addEventListener("DOMContentLoaded", () => {
+  debugProducts();
+});
